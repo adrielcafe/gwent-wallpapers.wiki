@@ -31,9 +31,9 @@ I agree that [Activities and Fragments aren't UI elements](https://techyourchanc
 * UI components must be independent from each other
 * Reusability is not the focus here (see [Adapter DSL with reusable UI components](https://github.com/adrielcafe/gwent-wallpapers/wiki/Experiment-%233:-Adapter-DSL-with-reusable-UI-components))
 
-Based on these rules, my Activity work is:
-1. Inflating the root view (I'm using [ViewBinding](https://developer.android.com/topic/libraries/view-binding))
-2. Initialize the UI components
+Based on that, my Activity just:
+1. Inflates the root view (I'm using [ViewBinding](https://developer.android.com/topic/libraries/view-binding))
+2. Initializes the UI components
 ```kotlin
 class HomeActivity : AppCompatActivity() {
 
