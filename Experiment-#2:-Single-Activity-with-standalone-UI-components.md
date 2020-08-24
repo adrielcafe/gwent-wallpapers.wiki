@@ -77,7 +77,7 @@ class HomeScreen(private val binding: ScreenHomeBinding) {
 ```
 *Full implementation on [HomeScreen.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/HomeScreen.kt)*
 
-#### Navigation
+### Navigation
 It's very simple to navigate between sections using a `ViewFlipper`:
 1. Create an `enum` with all your sections (order is important here)
 2. Create the extension functions `ViewFlipper.navigate()` and `ViewFlipper.currentSection`
@@ -108,7 +108,7 @@ class HomeScreen(private val binding: ScreenHomeBinding) {
 
 Of course, this is a minimalist implementation, but it fits all my app needs. If you need more features (routes, backstack, deeplink) take a look at these great libraries: [cicerone](https://github.com/terrakok/Cicerone), [simple-stack](https://github.com/Zhuinden/simple-stack), [scene](https://github.com/bytedance/scene), [magellan](https://github.com/wealthfront/magellan). 
 
-#### Communication
+### Communication
 I said before that UI components should be independent of each other, but they can still communicate indirectly. Some options are: [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern) (Custom Listeners, [Observable](https://developer.android.com/reference/kotlin/java/util/Observable)) or [Publish-Subscribe pattern](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) (a.k.a EventBus). I'm using [Broker](https://github.com/adrielcafe/broker) for that:
 ```kotlin
 class HomeViewModel(
@@ -144,5 +144,5 @@ class WallpapersSection(private val binding: SectionWallpapersBinding) : KoinCom
 
 If you decide to use a Pub-Sub/EventBus like the example above, please read this [great article](https://techyourchance.com/event-bus/) on this powerful pattern.
 
-#### Conclusion
+### Conclusion
 I really liked the result of this experiment, it looks very extensible so far. Can't wait to use it on a bigger project!
