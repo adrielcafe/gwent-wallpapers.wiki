@@ -29,7 +29,7 @@ I agree that [Activities and Fragments aren't UI elements](https://techyourchanc
 * Activities must not contain any UI logic
 * UI components must be standalone classes (not a Fragment or custom view)
 * UI components must be independent from each other
-* Reusability is not the focus here (see [Adapter DSL with reusable UI components](#adapter-dsl-with-reausable-ui-components))
+* Reusability is not the focus here (see [Adapter DSL with reusable UI components](https://github.com/adrielcafe/gwent-wallpapers/wiki/Experiment-%233:-Adapter-DSL-with-reusable-UI-components))
 
 Based on these rules, my Activity work is:
 1. Inflating the root view (I'm using [ViewBinding](https://developer.android.com/topic/libraries/view-binding))
@@ -75,7 +75,7 @@ class HomeScreen(private val binding: ScreenHomeBinding) {
     }
 }
 ```
-*Full implementation on [HomeScreen.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/WallpapersSection.kt)*
+*Full implementation on [HomeScreen.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/HomeScreen.kt)*
 
 #### Navigation
 It's very simple to navigate between sections using a `ViewFlipper`:
