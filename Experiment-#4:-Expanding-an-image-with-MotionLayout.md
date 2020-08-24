@@ -1,13 +1,13 @@
-That was my first time using [MotionLayout](https://developer.android.com/training/constraint-layout/motionlayout), nothing too complex but a nice way to start. The animation I did consists on expand (to fullscreen) and shrink (to its original size) an `ImageView`. Here's the final result:
+That was my first time using [MotionLayout](https://developer.android.com/training/constraint-layout/motionlayout), nothing too complex but a solid way to start. The animation I did consists on expand (to fullscreen) and shrink (to its original size) an `ImageView`. Here's the final result:
 
 <img width="300" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/image-expanding.gif">
 
-To achieve this animation, I use a single `ImageView` on top of a `RecyclerView`, when a wallpaper is selected I manually place the `ImageView` on top of the selected wallpaper (with the same size and aspect ratio) and start the expanding animation.
+To achieve this animation, I use a single `ImageView` on top of a `RecyclerView`. When a wallpaper is selected I manually place the `ImageView` on top of the selected wallpaper (with the same size and aspect ratio) and start the expanding animation.
 
 Let's see, step by step, how to implement this animation:
 
 ### Step 1: the layout
-The layout must contain a `RecyclerView` and an `ImageView`:
+The `MotionLayout` must contain a `RecyclerView` and an `ImageView`:
 ```xml
 <androidx.constraintlayout.motion.widget.MotionLayout
     app:layoutDescription="@xml/wallpaper_scene">
@@ -23,7 +23,7 @@ The layout must contain a `RecyclerView` and an `ImageView`:
 ### Step 2: the scene
 In the `MotionScene` we need to declare two `ConstraintSet`s (for the start and end animations) and a `Transition` (to specify the `ConstraintSet`s, animation duration and other attributes).
 
-The animation should start with the `ImageView` invisible. The value of width and height will be defined at runtime (explained in the next step).  
+The animation should start with the `ImageView` invisible. The value of width and height will be defined at runtime (explained in the [next step](#step-3-positioning-the-imageview)).  
 
 The animation should end with the `ImageView` visible. The value of width and height must be `match_parent`.
 ```xml
@@ -66,7 +66,7 @@ val View.windowLocation: PointF
     }
 ```
 
-Now we get the coordinates of the selected wallpaper and change the translation value of the `ImageView` used in the start `ConstraintSet`:
+Now we get the coordinates of the selected wallpaper and change the [translationX](https://developer.android.com/reference/android/view/View#attr_android:translationX) and [translationY](https://developer.android.com/reference/android/view/View#attr_android:translationY) values of the `ImageView` used in the start `ConstraintSet`:
 ```kotlin
 val itemWindowLocation = itemBinding.image.windowLocation
 
