@@ -2,7 +2,7 @@ In the [previous experiment](https://github.com/adrielcafe/gwent-wallpapers/wiki
 
 Reusable UI components are common in declarative UI frameworks like [Jetpack Compose](https://developer.android.com/jetpack/compose) and [Swift UI](https://developer.apple.com/documentation/swiftui). Based on two excellent articles ([1](https://netflixtechblog.com/making-our-android-studio-apps-reactive-with-ui-components-redux-5e37aac3b244), [2](https://medium.com/babylon-engineering/android-implementation-of-a-design-system-19c3fdf50bbb)), I tried to achieve a similar result with very little code.
 
-All sections of the app reuse UI components made by this experiment. For example, most of the UI components in the settings section (image below) are being reused in other places.
+All sections of the app reuse UI components made by this experiment. For example, some of the UI components in the settings section (image below) are being reused in other places.
 
 <img width="400" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components.png">
 
@@ -49,7 +49,7 @@ To avoid repeating the same code for all items, we have this generic `item()` fu
 typealias AdapterItem = ItemAdapter<GenericItem>
 
 fun <B : ViewBinding> AdapterItem.item(
-    @LayoutRes layoutId: Int,
+    @LayoutRes layoutRes: Int,
     inflate: (LayoutInflater, ViewGroup?, Boolean) -> B,
     bind: B.() -> Unit
 ) {
