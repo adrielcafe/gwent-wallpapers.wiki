@@ -1,6 +1,6 @@
 That was my first time using [MotionLayout](https://developer.android.com/training/constraint-layout/motionlayout), nothing too complex but a nice way to start. The animation I did consists on expand (to fullscreen) and shrink (to its original size) an `ImageView`. Here's the final result:
 
-![Image expanding animation](https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/image-expanding.gif)
+<img width="300" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/image-expanding.gif">
 
 To achieve this animation, I use a single `ImageView` on top of a `RecyclerView`, when a wallpaper is selected I manually place the `ImageView` on top of the selected wallpaper (with the same size and aspect ratio) and start the expanding animation.
 
