@@ -1,10 +1,11 @@
-In the [previous experiment](#single-activity-with-standalone-ui-components), we talked about high-level UI components, not designed for reuse. Not let's talk about little pieces of UI that can be easily re-used.
+In the [previous experiment](https://github.com/adrielcafe/gwent-wallpapers/wiki/Experiment-%232:-Single-Activity-with-standalone-UI-components), we talked about high-level UI components, not designed for reuse. Not let's talk about little pieces of UI that can be easily re-used.
 
 Reusable UI components are common in declarative UI frameworks like [Jetpack Compose](https://developer.android.com/jetpack/compose) and [Swift UI](https://developer.apple.com/documentation/swiftui). Based on two excellent articles ([1](https://netflixtechblog.com/making-our-android-studio-apps-reactive-with-ui-components-redux-5e37aac3b244), [2](https://medium.com/babylon-engineering/android-implementation-of-a-design-system-19c3fdf50bbb)), I tried to achieve a similar result with very little code.
 
 All sections of the app reuse UI components made by this experiment. For example, most of the UI components in the settings section (image below) are being reused in other places.
 
-![Reusable UI components](https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components.png)
+<img width="400" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components.png">
+
 *Full implementation on [SettingsSection.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/section/settings/SettingsSection.kt)*
 
 So how does it works? It's pretty simple: each UI component is an item on the `RecyclerView`'s adapter. The key to making them reusable is to keep them simple and have no logic inside.
@@ -93,7 +94,7 @@ class SettingsSection(private val binding: SectionSettingsBinding) {
 
 The output:
 
-![Simple item](https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components-simple-item.png)
+<img width="600" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components-simple-item.png">
 
 As you can see, we're composing functions like it's done by declarative UI frameworks.
 
@@ -136,7 +137,7 @@ class SettingsSection(private val binding: SectionSettingsBinding) {
 
 The output:
 
-![Complex item](https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components-complex-item.png)
+<img width="600" src="https://github.com/adrielcafe/gwent-wallpapers/blob/master/art/reusable-ui-components-complex-item.png">
 
 What's new here: we can now define whether the item is selected or not and listen to the changes. Note that the item doesn't hold any logic, it just uses the result of lambdas.
 
