@@ -33,7 +33,7 @@ class WallpaperViewModel(private val isFavorite: IsFavoriteInteractor) : ViewMod
 ```
 As you can see, we can use `operator fun invoke` to treat the injected Interactor as a function, pretty cool. 
 
-But something bothers me with this approach: sometimes the Interactor is just a proxy, it only calls the Repository and does nothing else, like the example above. That looks like a code smell to me.
+But something bothers me with this approach: sometimes the Interactor is just a proxy, *i.e.* it only calls the Repository and does nothing else, like the example above. That looks like a code smell to me.
 
 ### The interface approach
 It's also possible to represent an Interactor with an interface. In this case, we can move its implementation to the Repository itself, avoiding the "proxy" issue.
@@ -75,7 +75,9 @@ If we choose this approach, we'll loose the ability to treat the injected Intera
 ### The functional approach
 My goal in this experiment was to have Interactors without the "proxy" problem and the ability to treat them as functions. In Kotlin, function are [first-class citizens](https://en.wikipedia.org/wiki/First-class_citizen), so why not use them, or more precisely [lambdas](https://kotlinlang.org/docs/reference/lambdas.html#lambda-expressions-and-anonymous-functions), instead of classes or interfaces?
 
-Using a lambda like `(Wallpaper) -> Boolean` to represent an Interactor is strange at first sight, but we ca use a [typealias](https://kotlinlang.org/docs/reference/type-aliases.html) to easily identify them: `typealias IsFavoriteInteractor = (Wallpaper) -> Boolean`. Let's see the full implementation:
+Using a lambda like `(Wallpaper) -> Boolean` to represent an Interactor is strange at first sight, but we ca use a [typealias](https://kotlinlang.org/docs/reference/type-aliases.html) to easily identify them: `typealias IsFavoriteInteractor = (Wallpaper) -> Boolean`. 
+
+Let's see the full implementation:
 
 ```kotlin
 // Domain layer
@@ -106,16 +108,12 @@ class WallpaperViewModel(private val isFavorite: IsFavoriteInteractor) : ViewMod
     }
 }
 ```
-*Full implementation:*
-* *[favorites.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/domain/src/main/kotlin/cafe/adriel/gwentwallpapers/domain/interactor/favorites.kt)*
-* *[FavoriteRepository.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/data/src/main/kotlin/cafe/adriel/gwentwallpapers/data/internal/repository/FavoriteRepository.kt)*
-* *[module.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/data/src/main/kotlin/cafe/adriel/gwentwallpapers/data/module.kt)*
-* *[WallpapersViewModel.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/section/wallpapers/WallpapersViewModel.kt)*
+*Full implementation: [favorites.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/domain/src/main/kotlin/cafe/adriel/gwentwallpapers/domain/interactor/favorites.kt), [FavoriteRepository.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/data/src/main/kotlin/cafe/adriel/gwentwallpapers/data/internal/repository/FavoriteRepository.kt), [module.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/data/src/main/kotlin/cafe/adriel/gwentwallpapers/data/module.kt), [WallpapersViewModel.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/screen/section/wallpapers/WallpapersViewModel.kt)*
 
 About each layer:
 * Domain layer: here we declare our Interactors as usual
-* Data layer: like the interface approach, but the Interactors are implemented with lambdas
-* DI: since the `typealias` is just an alias (really?!), it's not possible to use them to differentiate functions with the same signature at compile time. We must name our definitions, in Koin this is called [qualifier](https://doc.insert-koin.io/#/koin-core/definitions?id=definition-naming-amp-default-bindings) (a.k.a tags). Tip: you can use a `sealed class` or `enum` to group our qualifiers.
+* Data layer: like the interface approach, but the Interactor is implemented with lambda
+* DI: since the `typealias` do not introduce new types, it's not possible to use them to differentiate functions with the same signature at compile time. We must name our definitions, in Koin this is called [qualifier](https://doc.insert-koin.io/#/koin-core/definitions?id=definition-naming-amp-default-bindings) (a.k.a tags). Tip: you can use a `sealed class` or `enum` to group our qualifiers.
 * UI layer: like the class approach, but now we're really injecting a function!
 
 ### Conclusion
