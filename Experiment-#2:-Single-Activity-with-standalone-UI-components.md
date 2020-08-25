@@ -1,3 +1,10 @@
+I agree that [Activities and Fragments aren't UI elements](https://techyourchance.com/activities-android/), and based on this nice [series of posts about MVC](https://techyourchance.com/mvc-android-1/) I came up with the following rules:
+* Activities must not contain any UI logic
+* UI components must be standalone classes (not a Fragment or custom view)
+* UI components must be independent from each other
+* Reusability is not the focus here (see [Adapter DSL with reusable UI components](https://github.com/adrielcafe/gwent-wallpapers/wiki/Experiment-%233:-Adapter-DSL-with-reusable-UI-components))
+
+### Single Activity app
 [Single Activity apps](https://medium.com/rosberryapps/a-single-activity-android-application-why-not-fa2a5458a099) aren't the focus of this experiment, but are part of it. I'm using a [ViewFlipper](https://developer.android.com/reference/android/widget/ViewFlipper) to switch between views and a [BottomAppBar](https://developer.android.com/reference/com/google/android/material/bottomappbar/BottomAppBar) to control the navigation:
 ```xml
 <androidx.coordinatorlayout.widget.CoordinatorLayout>
@@ -25,13 +32,7 @@
 ```
 *Full implementation on [screen_home.xml](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/res/layout/screen_home.xml)*
 
-I agree that [Activities and Fragments aren't UI elements](https://techyourchance.com/activities-android/), and based on this nice [series of posts about MVC](https://techyourchance.com/mvc-android-1/) I came up with the following rules:
-* Activities must not contain any UI logic
-* UI components must be standalone classes (not a Fragment or custom view)
-* UI components must be independent from each other
-* Reusability is not the focus here (see [Adapter DSL with reusable UI components](https://github.com/adrielcafe/gwent-wallpapers/wiki/Experiment-%233:-Adapter-DSL-with-reusable-UI-components))
-
-Based on that, my Activity just:
+My Activity is pretty simple, it just:
 1. Inflates the root view (I'm using [ViewBinding](https://developer.android.com/topic/libraries/view-binding))
 2. Initializes the UI components
 ```kotlin
@@ -56,11 +57,12 @@ class HomeActivity : AppCompatActivity() {
 ```
 *Full implementation on [HomeActivity.kt](https://github.com/adrielcafe/gwent-wallpapers/blob/master/presentation/src/main/kotlin/cafe/adriel/gwentwallpapers/presentation/internal/ui/HomeActivity.kt)*
 
+### Standalone UI components
 I have two categories of UI components:
 1. Screen: controls the app navigation (there's only one screen per app)
 2. Section: controls its own UI, they are located inside the `ViewFlipper` (we can have multiple sections per app)
 
-My UI component is a simple class that uses a ViewBinding instance to control de UI:
+My UI component is a standalone class that uses a ViewBinding instance to control the UI. I inject functionalities into it ([composition](https://en.wikipedia.org/wiki/Composition_over_inheritance)), that way I can keep it small and easy to maintain.
 ```kotlin
 class HomeScreen(private val binding: ScreenHomeBinding) {
 
